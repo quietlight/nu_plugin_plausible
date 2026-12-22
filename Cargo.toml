@@ -1,0 +1,24 @@
+[package]
+name = "nu_plugin_plausible"
+version = "0.1.0"
+edition = "2024"
+description = "Nushell plugin: read-only Plausible stats for fiordlandpacks.nz: chart, weekly report, visits"
+license = "MIT"
+repository = "https://github.com/quietlight/nu_plugin_plausible"
+keywords = ["nushell", "plugin"]
+publish = false
+
+[dependencies]
+# The plugin protocol is locked to nu's minor version: these must match the
+# nu that loads the plugin (0.117.x here). Bump both after a nushell upgrade.
+nu-plugin = "0.117.0"
+nu-protocol = { version = "0.117.0", features = ["plugin"] }
+serde_json = "1.0"
+ureq = { version = "3.4", features = ["json", "platform-verifier"] }
+chrono = "0.4"
+chrono-tz = "0.10"
+# SVG -> PNG for `plausible chart`. Text only: no system fonts, no images.
+resvg = { version = "0.51", default-features = false, features = ["text", "fontdb"] }
+
+[profile.release]
+strip = true
